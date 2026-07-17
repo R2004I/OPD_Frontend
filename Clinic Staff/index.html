@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Staff Dashboard</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-hospital"></i> EasyBook Clinic
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#index.html" class="active">Dashboard</a></li>
+                <li><a href="#appointments">Appointments</a></li>
+                <li><a href="#announcements">Announcements</a></li>
+            </ul>
+        </nav>
+        <button class="logout-btn" onclick="logIn()"><i class="fa-solid fa-right-from-bracket"></i> LogIn</button>
+        <button class="logout-btn" onclick="logOut()"><i class="fa-solid fa-right-from-bracket"></i> LogOut</button>
+        
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome, <span id="staffName">Staff</span> 👋</h1>
+            <p>Manage appointments, verify patient visits, and keep track of clinic operations efficiently.</p>
+            <button class="primary-btn" onclick="verifyAppointmentPage()">Verify Appointment</button>
+        </div>
+        <div class="hero-image">
+            <img src="https://cdn-icons-png.flaticon.com/512/2450/2450050.png"
+                alt="Clinic Illustration">
+        </div>
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="actions-grid">
+            <div class="card" onclick="verifyAppointmentPage()">
+                <i class="fa-solid fa-user-check"></i>
+                <h3>Verify Appointment</h3>
+                <p>Confirm patient appointments using verification code.</p>
+            </div>
+
+            <div class="card" onclick="viewAppointments()">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h3>View Appointments</h3>
+                <p>See today’s scheduled appointments.</p>
+            </div>
+
+            <div class="card" onclick="viewReports()">
+                <i class="fa-solid fa-file-medical"></i>
+                <h3>Reports</h3>
+                <p>Generate and view clinic reports.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="announcements" id="announcements">
+        <h2>Announcements</h2>
+        <div class="announcement-list">
+            <div class="announcement">
+                <h4>New COVID-19 Guidelines</h4>
+                <p>Ensure all patients are screened before check-in.</p>
+                <span class="date">05 Sep 2025</span>
+            </div>
+            <div class="announcement">
+                <h4>System Maintenance</h4>
+                <p>The system will be down from 11 PM - 12 AM tonight.</p>
+                <span class="date">04 Sep 2025</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 EasyBook Clinic. All Rights Reserved.</p>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+
+</html>

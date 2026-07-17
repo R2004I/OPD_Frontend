@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Doctor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="add-doctor.css">
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h2>Add New Doctor</h2>
+        <form id="doctor-form">
+            <input type="text" id="doctor-specialization" placeholder="Doctor's specialization" required>
+            <input type="text" id="doctor-name" placeholder="Doctor's name" required>
+            <textarea id="doctor-degree" placeholder="Doctor's degree" required></textarea>
+            <input type="number" id="doctor-experience" placeholder="Doctor's experience" required>
+            <input type="number" id="doctor-fees" placeholder="Doctor's fees" required>
+            <label for="doctor-image" class="file-upload">Upload Image</label>
+            <input type="file" id="doctor-image" accept="image/*">
+            <button type="submit">Add Doctor</button>
+        </form>
+    </div>
+
+    <script src="add-doctor.js"></script>
+
+</body>
+
+</html>

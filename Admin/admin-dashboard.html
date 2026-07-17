@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Patient Booking System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-dashboard.css">
+    <script defer src="admin-dashboard.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+        <aside class="sidebar">
+            <h2>Admin Panel</h2>
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="add-staff.html">Add New Staff</a>
+                <a href="select-specialization.html">All Doctors</a>
+                <a href="add-doctor.html">Add New Doctor</a>
+                <a href="patientData.html">Patients</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Dashboard Overview</h1>
+            </header>
+
+            <section class="cards">
+                <div class="card">
+                    <h3>Total Appointments</h3>
+                    <p id="totalAppointments">0</p>
+                </div>
+                <div class="card">
+                    <h3>Total Payments</h3>
+                    <p id="totalPayments">₹0</p>
+                </div>
+                <div class="card">
+                    <h3>Total Doctors</h3>
+                    <p id="totalDoctors">0</p>
+                </div>
+                <div class="card">
+                    <h3>Total Patients</h3>
+                    <p id="totalPatients">0</p>
+                </div>
+            </section>
+
+            <section class="recent-appointments">
+                <h2>Recent Appointments</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Department</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsTable">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+                <div class="pagination">
+                    <button id="prevPage" disabled>Previous</button>
+                    <span id="pageInfo">Page 1</span>
+                    <button id="nextPage">Next</button>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+
+</body>
+
+</html>

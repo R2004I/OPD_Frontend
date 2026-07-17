@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient QR Verification</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+    <link rel="stylesheet" href="staff-qr-scanner.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- =========================
+            HEADER
+    ========================== -->
+
+        <header class="page-header">
+
+            <h1>
+                <i class="fa-solid fa-qrcode"></i>
+                Patient QR Verification
+            </h1>
+
+            <p>
+                Scan the patient's appointment QR code to verify their booking.
+            </p>
+
+        </header>
+
+        <!-- =========================
+            SCANNER SECTION
+    ========================== -->
+
+        <section class="scanner-card">
+
+            <div id="reader"></div>
+
+            <div class="scanner-actions">
+
+                <button id="startScannerBtn" class="btn-primary">
+                    <i class="fa-solid fa-camera"></i>
+                    Start Scanner
+                </button>
+
+                <button id="stopScannerBtn" class="btn-danger">
+                    <i class="fa-solid fa-stop"></i>
+                    Stop Scanner
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- =========================
+            LOADING
+    ========================== -->
+
+        <div id="loadingState" class="loading-state hidden">
+
+            <i class="fa-solid fa-spinner fa-spin"></i>
+
+            <span>Verifying appointment...</span>
+
+        </div>
+
+        <!-- =========================
+            RESULT
+    ========================== -->
+
+        <section id="resultCard" class="result-card hidden">
+
+            <div class="result-header">
+
+                <i class="fa-solid fa-circle-check success-icon"></i>
+
+                <h2>Appointment Verified</h2>
+
+            </div>
+
+            <div class="result-grid">
+
+                <div class="info-item">
+                    <label>Patient Name</label>
+                    <span id="patientName"></span>
+                </div>
+
+                <div class="info-item">
+                    <label>Email</label>
+                    <span id="patientEmail"></span>
+                </div>
+
+                <div class="info-item">
+                    <label>Phone</label>
+                    <span id="patientPhone"></span>
+                </div>
+
+                <div class="info-item">
+                    <label>Department</label>
+                    <span id="department"></span>
+                </div>
+
+                <div class="info-item">
+                    <label>Doctor</label>
+                    <span id="doctorName"></span>
+                </div>
+
+                <div class="info-item">
+                    <label>Status</label>
+                    <span id="appointmentStatus"></span>
+                </div>
+
+            </div>
+
+            <button id="scanNextBtn" class="btn-primary">
+
+                <i class="fa-solid fa-rotate"></i>
+
+                Scan Next Patient
+
+            </button>
+
+        </section>
+
+        <!-- =========================
+            ERROR
+    ========================== -->
+
+        <section id="errorCard" class="error-card hidden">
+
+            <i class="fa-solid fa-circle-xmark"></i>
+
+            <h2>Verification Failed</h2>
+
+            <p id="errorMessage">
+                Invalid QR Code
+            </p>
+
+            <button id="retryBtn" class="btn-primary">
+
+                Try Again
+
+            </button>
+
+        </section>
+
+    </div>
+
+    <!-- QR Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <script src="staff-qr-scanner.js"></script>
+
+</body>
+
+</html>

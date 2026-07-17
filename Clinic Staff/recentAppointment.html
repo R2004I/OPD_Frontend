@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Appointments</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: white;
+        }
+
+        table thead {
+            background-color: #007bff;
+            color: white;
+        }
+
+        table thead th {
+            padding: 14px;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        table tbody tr {
+            border-bottom: 1px solid #f1f1f1;
+            transition: background-color 0.3s ease;
+        }
+
+        table tbody tr:hover {
+            background-color: #f9fbff;
+        }
+
+        table tbody td {
+            padding: 12px;
+            font-size: 15px;
+            color: #333;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        /* Error message */
+        .error-message {
+            text-align: center;
+            color: red;
+            font-weight: 600;
+            padding: 15px;
+        }
+
+        /* Pagination Controls */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 8px;
+        }
+
+        .pagination button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .pagination button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        Today's Appointments
+    </header>
+
+    <div class="container">
+        <div id="loading" class="loading">Loading appointments...</div>
+        <div id="error" class="error-message" style="display: none;"></div>
+
+        <table id="appointmentsTable" style="display: none;">
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Phone No.</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                </tr>
+            </thead>
+            <tbody id="appointmentsBody"></tbody>
+        </table>
+
+        <!-- Pagination Controls -->
+        <div class="pagination">
+            <button id="prevPage" onclick="changePage(-1)">Prev</button>
+            <button id="nextPage" onclick="changePage(1)">Next</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:8080/staff/today/appointment";
+        let currentPage = 0;
+        const pageSize = 5;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchAppointments();
+        });
+
+        async function fetchAppointments() {
+            document.getElementById("loading").style.display = "block";
+            document.getElementById("error").style.display = "none";
+            document.getElementById("appointmentsTable").style.display = "none";
+
+            const token = sessionStorage.getItem('jwtToken');
+            console.log("Token:", token); // Debugging line
+            
+            try {
+                const response = await fetch(`${API_URL}?page=${currentPage}&size=${pageSize}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + sessionStorage.getItem('jwtToken') // If JWT required
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch appointments");
+                }
+
+                const data = await response.json();
+                renderAppointments(data.content);
+
+                document.getElementById("loading").style.display = "none";
+                document.getElementById("appointmentsTable").style.display = "table";
+
+                // Disable Prev button if on first page
+                document.getElementById("prevPage").disabled = currentPage === 0;
+
+                // Disable Next button if on last page
+                document.getElementById("nextPage").disabled = data.last;
+
+            } catch (error) {
+                document.getElementById("loading").style.display = "none";
+                document.getElementById("error").innerText = error.message;
+                document.getElementById("error").style.display = "block";
+            }
+        }
+
+        function renderAppointments(appointments) {
+            const tbody = document.getElementById("appointmentsBody");
+            tbody.innerHTML = "";
+
+            if (!appointments || appointments.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align:center; color:#555;">No appointments for today.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            appointments.forEach(app => {
+                const row = `
+                    <tr>
+                        <td>${app.patientName}</td>
+                        <td>${app.patientPhoneNo}</td>
+                        <td>${app.patientEmail}</td>
+                        <td>${app.department}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function changePage(direction) {
+            currentPage += direction;
+            fetchAppointments();
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #8ff0f3;
+            background-image: url('/image/image.png');
+            background-repeat: no-repeat;
+            background-size: cover;      /* Scales the image to fill the container */
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgb(179, 234, 229);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 80%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .valid {
+            color: green;
+        }
+
+        .invalid {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Patient Verification</h2>
+        <p>Enter verification code provided by the patient:</p>
+        <input type="text" id="code" placeholder="Enter Code (e.g. P12345)">
+        <br>
+        <p>Enter Doctor's Name</p>
+        <input type="text" id="patientName" placeholder="Enter Patient's Name">
+        <br>
+        <button onclick="verifyCode()">Verify</button>
+        <div id="result"></div>
+    </div>
+
+    <script src="appointmentVerification.js"></script>
+
+</body>
+
+</html>

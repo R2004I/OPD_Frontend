@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <h1 class="dashboard-title">🩺 Patient Dashboard</h1>
+
+        <div class="card appointment-card">
+            <h2>Appointment Details</h2>
+            <p><strong>Patient Name:</strong> <span id="patientName"></span></p>
+            <p><strong>Phone No:</strong> <span id="patientPhone"></span></p>
+            <p><strong>Email:</strong> <span id="patientEmail"></span></p>
+            <p><strong>Department:</strong> <span id="department"></span></p>
+            <p><strong>Appointment Date:</strong> <span id="appointmentDate"></span></p>
+        </div>
+
+        <div class="card doctor-card">
+            <h2>Doctor Details</h2>
+            <p><strong>Doctor Name:</strong> <span id="doctorName"></span></p>
+            <p><strong>Specialization:</strong> <span id="specialization"></span></p>
+            <p><strong>Degree:</strong> <span id="degree"></span></p>
+            <p><strong>Experience:</strong> <span id="experience"></span> years</p>
+            <p><strong>Consultation Fee:</strong> ₹<span id="fees"></span></p>
+        </div>
+
+        <div class="card payment-card">
+            <h2>Payment Details</h2>
+            <p><strong>Status:</strong> <span id="paymentStatus"></span></p>
+            <p><strong>Amount Paid:</strong> ₹<span id="amount"></span></p>
+            <p><strong>Transaction ID:</strong> <span id="transactionId"></span></p>
+        </div>
+        <h3>Check patient registered email</h3>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

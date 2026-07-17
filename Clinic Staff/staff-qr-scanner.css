@@ -1,0 +1,330 @@
+/* ==========================================
+            RESET
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+/* ==========================================
+            PAGE
+========================================== */
+
+.page {
+    width: min(1100px, 92%);
+    margin: 40px auto;
+}
+
+/* ==========================================
+            HEADER
+========================================== */
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #6b7280;
+    font-size: 15px;
+}
+
+/* ==========================================
+            SCANNER CARD
+========================================== */
+
+.scanner-card {
+
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, .08);
+
+    margin-bottom: 30px;
+}
+
+#reader {
+
+    width: 100%;
+
+    max-width: 520px;
+
+    margin: auto;
+
+    border: 3px dashed #2563eb;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+}
+
+.scanner-actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+/* ==========================================
+            BUTTONS
+========================================== */
+
+button {
+
+    border: none;
+
+    cursor: pointer;
+
+    border-radius: 10px;
+
+    padding: 14px 24px;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    transition: .25s;
+}
+
+.btn-primary {
+
+    background: #2563eb;
+
+    color: white;
+}
+
+.btn-primary:hover {
+
+    background: #1d4ed8;
+}
+
+.btn-danger {
+
+    background: #ef4444;
+
+    color: white;
+}
+
+.btn-danger:hover {
+
+    background: #dc2626;
+}
+
+/* ==========================================
+            LOADING
+========================================== */
+
+.loading-state {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: white;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    margin-bottom: 25px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+
+    font-weight: 500;
+}
+
+/* ==========================================
+            RESULT CARD
+========================================== */
+
+.result-card {
+
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+}
+
+.result-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.success-icon {
+
+    color: #10b981;
+
+    font-size: 34px;
+}
+
+.result-header h2 {
+
+    font-size: 1.6rem;
+
+    color: #10b981;
+}
+
+.result-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.info-item {
+
+    background: #f8fafc;
+
+    border-radius: 12px;
+
+    padding: 18px;
+}
+
+.info-item label {
+
+    display: block;
+
+    color: #6b7280;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+}
+
+.info-item span {
+
+    font-weight: 600;
+
+    font-size: 16px;
+}
+
+/* ==========================================
+            ERROR CARD
+========================================== */
+
+.error-card {
+
+    background: #fff5f5;
+
+    border: 1px solid #fecaca;
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+}
+
+.error-card i {
+
+    color: #ef4444;
+
+    font-size: 45px;
+
+    margin-bottom: 20px;
+}
+
+.error-card h2 {
+
+    color: #dc2626;
+
+    margin-bottom: 10px;
+}
+
+.error-card p {
+
+    margin-bottom: 25px;
+
+    color: #6b7280;
+}
+
+/* ==========================================
+            HIDDEN
+========================================== */
+
+.hidden {
+
+    display: none;
+}
+
+/* ==========================================
+            RESPONSIVE
+========================================== */
+
+@media(max-width:768px) {
+
+    .scanner-actions {
+
+        flex-direction: column;
+    }
+
+    button {
+
+        width: 100%;
+    }
+
+}
+
+.success-animation {
+
+    animation: pop .35s ease;
+}
+
+@keyframes pop {
+
+    0% {
+
+        transform: scale(.9);
+
+        opacity: 0;
+    }
+
+    100% {
+
+        transform: scale(1);
+
+        opacity: 1;
+    }
+
+}
